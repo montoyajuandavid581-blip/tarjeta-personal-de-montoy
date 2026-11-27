@@ -1,0 +1,179 @@
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  min-height: 100vh;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  background-color: #3a3a3a; /* Fondo oscuro para resaltar la tarjeta */
+  font-family: 'Space Mono', monospace;
+  padding: 20px;
+}
+
+/* Contenedor principal de la tarjeta */
+.tarjeta {
+  position: relative;
+  width: 620px;
+  height: 360px;
+  background-color: #E8E8E8;
+  /* Textura de ruido sutil tipo papel */
+  background-image: radial-gradient(rgba(0, 0, 0, 0.06) 1px, transparent 0);
+  background-size: 4px 4px;
+  border-radius: 18px;
+  box-shadow: 0 25px 50px rgba(0, 0, 0, 0.5), inset 0 0 20px rgba(255, 255, 255, 0.6);
+  display: flex;
+  overflow: hidden;
+  color: #1a1a1a;
+  transition: transform 0.3s ease;
+}
+
+.tarjeta:hover {
+  transform: translateY(-5px);
+}
+
+/* --- COLUMNA IZQUIERDA (ARTE / FOTO) --- */
+.col-foto {
+  position: relative;
+  width: 45%;
+  height: 100%;
+  background-color: #111;
+  /* Corte diagonal abstracto parecido al de la referencia */
+  clip-path: polygon(0 0, 78% 0, 100% 35%, 82% 68%, 95% 100%, 0 100%);
+}
+
+.col-foto img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.col-foto::after {
+  content: none;
+}
+
+/* --- COLUMNA DERECHA (INFORMACIÓN) --- */
+.col-info {
+  width: 55%;
+  padding: 32px 35px 28px 15px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+}
+
+.encabezado {
+  text-align: right;
+  padding-right: 10px;
+}
+
+.firma {
+  font-family: 'Alex Brush', cursive;
+  font-size: 3.1rem;
+  font-weight: 400;
+  line-height: 0.9;
+  color: #111;
+  transform: rotate(-4deg); /* Inclinación sutil como en la foto */
+  text-shadow: 1px 1px 2px rgba(0, 0, 0, 0.15);
+}
+
+.subtitulo {
+  font-size: 0.72rem;
+  letter-spacing: 2px;
+  color: #444;
+  margin-top: 2px;
+}
+
+.perfil {
+  font-size: 0.72rem;
+  line-height: 1.4;
+  color: #333;
+  margin: 8px 0;
+}
+
+/* Lista de tecnologías con barra vertical a la izquierda (como el menú de la imagen) */
+.bloque-tecnologias {
+    border-radius: 60px;
+  border-left: 1.5px solid #222;
+  padding-left: 12px;
+  margin: 6px 0;
+}
+
+.tecnologias {
+  list-style: none;
+  font-size: 0.78rem;
+  line-height: 1.5;
+  color: #1a1a1a;
+}
+
+/* Enlaces / Redes sociales */
+.redes {
+  list-style: none;
+  margin-top: 6px;
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+}
+
+.redes a {
+  text-decoration: none;
+  color: #1a1a1a;
+  font-size: 0.76rem;
+  font-weight: 700;
+  transition: opacity 0.2s ease, transform 0.2s ease;
+  display: inline-block;
+}
+
+.redes a:hover {
+  opacity: 0.6;
+  transform: translateX(4px);
+}
+
+/* --- DETALLES DE DESTELLOS (ESTRELLAS) --- */
+.destello {
+  position: absolute;
+  font-size: 1.2rem;
+  color: #1a1a1a;
+  pointer-events: none;
+  z-index: 10;
+}
+
+.d1 {
+  top: 42px;
+  right: 22px;
+  font-size: 1rem;
+}
+
+.d2 {
+  bottom: 110px;
+  left: 28%;
+  color: #E8E8E8; /* Blanco para que resalte sobre la zona negra */
+  font-size: 1.3rem;
+}
+
+/* --- RESPONSIVE PARA CELULARES --- */
+@media (max-width: 650px) {
+  .tarjeta {
+    flex-direction: column;
+    width: 100%;
+    max-width: 360px;
+    height: auto;
+  }
+
+  .col-foto {
+    width: 100%;
+    height: 200px;
+    clip-path: polygon(0 0, 100% 0, 100% 82%, 65% 100%, 30% 85%, 0 95%);
+  }
+
+  .col-info {
+    width: 100%;
+    padding: 25px;
+  }
+
+  .encabezado {
+    text-align: left;
+  }
+}
